@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Freelance Platform{% endblock title %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        nav { background: #eee; padding: 10px; margin-bottom: 20px; }
+        .job-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>Freelance Express</strong> | <a href="{% url 'job_list' %}">Все заказы</a>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+</body>
+</html>

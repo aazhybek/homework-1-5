@@ -1,0 +1,14 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Список заказов{% endblock title %}
+
+{% block content %}
+    <h1>Актуальные заказы</h1>
+    {% for job in jobs %}
+        <div class="job-card">
+            <h3>{{ job.title }}</h3>
+            <p>Бюджет: {{ job.price }} руб.</p>
+            <a href="{% url 'job_detail' pk=job.pk %}">Подробнее</a>
+        </div>
+    {% endfor %}
+{% endblock content %}

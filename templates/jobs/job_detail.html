@@ -1,0 +1,12 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}{{ job.title }}{% endblock title %}
+
+{% block content %}
+    <h1>{{ job.title }}</h1>
+    <p><strong>Опубликовано:</strong> {{ job.created_at }}</p>
+    <p><strong>Бюджет:</strong> {{ job.price }} руб.</p>
+    <hr>
+    <p>{{ job.description }}</p>
+    <a href="{% url 'job_list' %}">← Назад к списку</a>
+{% endblock content %}
