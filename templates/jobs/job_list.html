@@ -1,14 +1,23 @@
 {% extends "jobs/base.html" %}
-
-{% block title %}Список заказов{% endblock title %}
+{% load static %}
 
 {% block content %}
-    <h1>Актуальные заказы</h1>
+    <h1>Все заказы</h1>
     {% for job in jobs %}
-        <div class="job-card">
-            <h3>{{ job.title }}</h3>
-            <p>Бюджет: {{ job.price }} руб.</p>
-            <a href="{% url 'job_detail' pk=job.pk %}">Подробнее</a>
+        <div class="job-card" style="display: flex; gap: 20px;">
+            <div>
+                {% if job.image %}
+                    <img src="{{ job.image.url }}" width="150" alt="{{ job.title }}">
+                {% else %}
+                    <img src="{% static 'images/no_image.png' %}" width="150" alt="Нет фото">
+                {% endif %}
+            </div>
+            <div>
+                <h3>{{ job.title }}</h3>
+                <p>Категория: {{ job.category.name|default:"Без категории" }}</p>
+                <p>Бюджет: {{ job.price }} руб.</p>
+                <a href="{% url 'job_detail' pk=job.pk %}">Смотреть детали</a>
+            </div>
         </div>
     {% endfor %}
 {% endblock content %}

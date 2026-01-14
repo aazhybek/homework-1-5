@@ -1,12 +1,17 @@
 {% extends "jobs/base.html" %}
-
-{% block title %}{{ job.title }}{% endblock title %}
+{% load static %}
 
 {% block content %}
     <h1>{{ job.title }}</h1>
-    <p><strong>Опубликовано:</strong> {{ job.created_at }}</p>
-    <p><strong>Бюджет:</strong> {{ job.price }} руб.</p>
-    <hr>
-    <p>{{ job.description }}</p>
-    <a href="{% url 'job_list' %}">← Назад к списку</a>
+
+    {% if job.image %}
+        <img src="{{ job.image.url }}" style="max-width: 500px;" alt="{{ job.title }}">
+    {% else %}
+        <img src="{% static 'images/no_image.png' %}" width="300" alt="Нет фото">
+    {% endif %}
+
+    <p><strong>Категория:</strong> {{ job.category.name }}</p>
+    <p><strong>Описание:</strong> {{ job.description }}</p>
+    <h3>Бюджет: {{ job.price }} руб.</h3>
+    <a href="{% url 'job_list' %}">← Назад</a>
 {% endblock content %}
